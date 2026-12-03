@@ -51,7 +51,7 @@ async function loadPatientProfile() {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/patient/profile",
+            "https://medx-hospital.onrender.com/api/patient/profile",
             {
                 method: "GET",
                 headers: {
@@ -106,12 +106,6 @@ async function loadAppointments() {
     }
 
     try {
-        const response = await fetch("http://localhost:5000/api/appointments", {
-            method: "GET",
-            headers: {
-                "Authorization": `Bearer ${token}`
-            }
-        });
 
         const data = await response.json();
 
@@ -198,7 +192,7 @@ if (appointment.status !== "Cancelled" &&
             const token = localStorage.getItem("medxToken");
 
             const response = await fetch(
-                `http://localhost:5000/api/appointments/${appointment._id}/cancel`,
+                `https://medx-hospital.onrender.com/api/appointments/${appointment._id}/cancel`,
                 {
                     method: "PATCH",
                     headers: {

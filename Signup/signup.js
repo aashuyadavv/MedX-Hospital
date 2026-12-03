@@ -81,7 +81,7 @@ async function registerPatient(name, email, mobile, password) {
     try {
         showMessage("Creating your account...", "success");
 
-        const response = await fetch("http://localhost:5000/api/auth/signup", {
+        const response = await fetch("https://medx-hospital.onrender.com/api/auth/signup", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

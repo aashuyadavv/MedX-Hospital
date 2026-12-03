@@ -81,7 +81,7 @@ appointmentForm.addEventListener('submit', async function (event) {
         return;
       }
       // Save appointment to MongoDB through backend API
-const response = await fetch('http://localhost:5000/api/appointments', {
+const response = await fetch('https://medx-hospital.onrender.com/api/appointments', {
     method: 'POST',
     headers: {
         'Content-Type': 'application/json',
