@@ -1,241 +1,198 @@
-# 🏥 MedX Hospital – Patient Management System
+# 🏥 MedX Hospital
 
-A modern, responsive hospital website with a full-stack patient management system. Patients can create accounts, log in securely, book appointments, view their appointment history, and cancel appointments through their dashboard.
+**A Modern Full-Stack Hospital Management Web Application**
+
+
+
+MedX Hospital is a full-stack hospital management web application designed to simplify patient management and online appointment booking. It provides a responsive interface where patients can register, log in, manage their profiles, book appointments, and track or cancel their appointments.
+
+
+
+🌐 **Live Demo:** [https://medxhospital.netlify.app/](https://medxhospital.netlify.app/)
+
+---
 
 ## ✨ Features
 
 ### Patient Authentication
-- Patient registration and login
-- Password hashing using bcrypt
-- JWT-based authentication
-- Protected patient routes
+
+- Patient Registration
+- Secure Patient Login
+- JWT-Based Authentication
+- Password Hashing using bcrypt.js
+- Protected API Routes
 
 ### Patient Dashboard
-- Personalized patient dashboard
-- Patient profile information
-- Total appointment count
-- Dynamic appointment listing
-- Appointment status indicators
+
+- Personalized Patient Dashboard
+- Patient Profile Management
+- View Patient Information
+- Appointment Statistics
 
 ### Appointment Management
-- Book appointments through the website
-- Save appointment details in MongoDB
-- View personal appointments
-- Cancel pending or confirmed appointments
-- Automatic dashboard refresh after cancellation
-- Appointment status tracking:
-  - Pending
-  - Confirmed
-  - Completed
-  - Cancelled
 
-### Additional Features
-- Responsive dashboard design
-- WhatsApp appointment confirmation flow
-- Form validation
-- Logout functionality
+- Book Doctor Appointments
+- View All Booked Appointments
+- Track Appointment Status
+- Update Appointments
+- Cancel Appointments
+
+### User Interface
+
+- Modern and Clean Design
+- Responsive Layout
+- Easy Navigation
+- User-Friendly Dashboard
+
+---
 
 ## 🛠️ Tech Stack
 
-**Frontend**
-- HTML5
-- CSS3
-- JavaScript
+| Technology | Purpose                       |
+| ---------- | ----------------------------- |
+| HTML5      | Website Structure             |
+| CSS3       | Styling and Responsive Design |
+| JavaScript | Frontend Functionality        |
+| Node.js    | Backend Runtime               |
+| Express.js | REST API Development          |
+| MongoDB    | Database                      |
+| Mongoose   | Database Management           |
+| JWT        | Authentication                |
+| bcrypt.js  | Password Security             |
+| Netlify    | Frontend Deployment           |
+| Render     | Backend Deployment            |
 
-**Backend**
-- Node.js
-- Express.js
-- REST API
+---
 
-**Database**
-- MongoDB Atlas
-- Mongoose
-
-**Authentication & Security**
-- JSON Web Token (JWT)
-- bcryptjs
-- dotenv
-- CORS
-
-**Development Tools**
-- Visual Studio Code
-- Git & GitHub
-- Postman
-
-## 📁 Project Structure
-
-```text
-MedX-Hospital-Beginner-Friendly/
-│
-├── Backend/
-│   ├── models/
-│   │   ├── Patient.js
-│   │   └── Appointment.js
-│   ├── middleware/
-│   │   └── authMiddleware.js
-│   ├── server.js
-│   ├── package.json
-│   └── .env
-│
-├── Signup/
-│   ├── signup.html
-│   ├── signup.css
-│   └── signup.js
+## 📂 Project Structure
+```
+MedX-Hospital/
 │
 ├── Login/
 │   ├── login.html
 │   ├── login.css
 │   └── login.js
 │
+├── Signup/
+│
 ├── Dashboard/
 │   ├── dashboard.html
 │   ├── dashboard.css
 │   └── dashboard.js
 │
+├── css/
+├── js/
+├── images/
 ├── index.html
-├── style.css
-├── script.js
-└── README.md
+│
+└── Backend/
+    ├── models/
+    ├── middleware/
+    ├── server.js
+    ├── package.json
+    └── .env
 ```
 
-*Note: The structure above represents the main project files; adjust folder names if your local structure differs.*
-
-## ⚙️ Installation & Setup
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/aashuyadavv/MedX-Hospital.git
-```
-
-```bash
-cd MedX-Hospital
-```
-
-### 2. Install Backend Dependencies
-
-```bash
-cd Backend
-npm install
-```
-
-### 3. Configure Environment Variables
-
-Create a `.env` file inside the Backend folder:
-
-```env
-PORT=5000
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_secure_jwt_secret
-JWT_EXPIRES_IN=1d
-```
-
-Replace the placeholder values with your own credentials.
-
-**Important:** Never upload your `.env` file or expose your database credentials and JWT secret on GitHub.
-
-### 4. Start the Backend Server
-
-```bash
-npm run dev
-```
-
-Backend server:
-
-```text
-http://localhost:5000
-```
-
-### 5. Run the Frontend
-
-Open the root `index.html` file using VS Code Live Server.
-
-Make sure the backend is running before testing features that require API access.
+---
 
 ## 🔗 API Endpoints
 
-Base URL: `http://localhost:5000`
+| Method | Endpoint                       | Description              |
+| ------ | ------------------------------ | ------------------------ |
+| POST   | `/api/auth/signup`             | Patient Registration     |
+| POST   | `/api/auth/login`              | Patient Login            |
+| GET    | `/api/patient/profile`         | Get Patient Profile      |
+| POST   | `/api/appointments`            | Book Appointment         |
+| GET    | `/api/appointments`            | Get Patient Appointments |
+| PATCH  | `/api/appointments/:id`        | Update Appointment       |
+| PATCH  | `/api/appointments/:id/cancel` | Cancel Appointment       |
 
-| Method | Endpoint | Description | Authentication |
-|---|---|---|---|
-| POST | `/api/auth/signup` | Register patient | No |
-| POST | `/api/auth/login` | Patient login | No |
-| GET | `/api/patient/profile` | Get patient profile | Yes |
-| POST | `/api/appointments` | Book appointment | Yes |
-| GET | `/api/appointments` | Get patient appointments | Yes |
-| PATCH | `/api/appointments/:id` | Update appointment | Yes |
-| PATCH | `/api/appointments/:id/cancel` | Cancel appointment | Yes |
+Protected endpoints require JWT authentication.
 
-For protected endpoints, send the JWT token in the Authorization header:
+---
 
-```text
-Authorization: Bearer YOUR_JWT_TOKEN
+## ⚙️ Installation & Setup
+
+### 1. Clone Repository
+```
+git clone https://github.com/aashuyadavv/MedX-Hospital.git
 ```
 
-## 🗄️ Database Models
+### 2. Open Backend Folder
+```
+cd MedX-Hospital/Backend
+```
 
-### Patient
-- Full Name
-- Email
-- Mobile Number
-- Hashed Password
+### 3. Install Dependencies
+```
+npm install
+```
 
-### Appointment
-- Patient Reference
-- Doctor Name
-- Department
-- Appointment Date
-- Appointment Time
-- Reason
-- Appointment Status
+### 4. Configure Environment Variables
 
-## 🚀 Deployment Notes
+Create a `.env` file inside the Backend folder:
+```
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+JWT_EXPIRES_IN=1d
+```
 
-The project has a separate frontend and backend.
+### 5. Start Backend Server
+```
+npm run dev
+```
 
-**Frontend**
-- Can be deployed using Vercel or Netlify.
+Backend runs at:
+```
+http://localhost:5000
+```
 
-**Backend**
-- Can be deployed using a Node.js hosting platform.
+Open `index.html` using Live Server to run the frontend.
 
-**Database**
-- MongoDB Atlas.
+---
 
-Before deployment:
-1. Deploy the backend and get its public API URL.
-2. Configure production environment variables on the backend host.
-3. Update frontend API requests from `http://localhost:5000` to the deployed backend URL.
-4. Configure CORS to allow your deployed frontend domain.
-5. Ensure MongoDB Atlas allows connections from your backend hosting environment.
-6. Test Signup, Login, Profile, Booking, Appointment Listing and Cancellation on the live website.
+## 🔐 Security
 
-**Important:** The project currently uses a local backend URL during development. Production deployment requires updating the frontend API URLs.
+- Passwords are hashed before database storage.
+- JWT authentication protects private routes.
+- Patient data is retrieved using authenticated requests.
+- Environment variables are used for sensitive configuration.
 
-## 🔮 Future Improvements
+---
 
-- Edit and reschedule appointments
-- Doctor management
-- Admin dashboard
-- Online payment integration
-- Email appointment notifications
-- Appointment search and filters
-- Improved role-based access control
+## 🚀 Deployment
+
+- **Frontend:** Netlify
+- **Backend:** Render
+- **Backend URL:** https://medx-hospital.onrender.com
+- **Database:** MongoDB Atlas
+
+---
 
 ## 👨‍💻 Developer
 
 **Aashish Yadav**
 
-- GitHub: https://github.com/aashuyadavv
-- LinkedIn: https://linkedin.com/in/aashish-yadav-54b68b2a7/
-- X: https://x.com/aashuyadavvv
-
-## 📄 License
-
-This project is developed for learning and portfolio purposes.
+- GitHub: [https://github.com/aashuyadavv](https://github.com/aashuyadavv)
+- LinkedIn: [https://linkedin.com/in/aashish-yadav-54b68b2a7/](https://linkedin.com/in/aashish-yadav-54b68b2a7/)
+- Portfolio Project: MedX Hospital
 
 ---
 
-⭐ If you find this project interesting, consider giving it a star on GitHub.
+## 📌 Future Improvements
 
-**MedX Hospital – Modern Healthcare Experience.**
+- Admin Dashboard
+- Doctor Management
+- Online Payment Integration
+- Email Notifications
+- Medical Records Management
+- Appointment Reminders
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
+
+
+
+**Built with ❤️ by Aashish Yadav**
